@@ -23,11 +23,13 @@ jobs:
       - name: Select newest Xcode
         run: |
           ls /Applications | grep -i xcode || true
-          XCODE_APP="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)"
+          XCODE_APP="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -v -i -E 'Release_Candidate|Beta' | sort -V | tail -1)"
           echo "Using $XCODE_APP"
           sudo xcode-select -s "$XCODE_APP"
           xcodebuild -version
           swift --version
+          xcodebuild -downloadComponent MetalToolchain || true
+          xcrun metal --version || true
 
       - name: Build with make local (ad-hoc signing)
         run: make local LOCAL_CODESIGN_IDENTITY=-
