@@ -13,11 +13,11 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 240
     steps:
-      - name: Check out upstream VoiceInk v2.27
+      - name: Check out upstream VoiceInk v2.31
         uses: actions/checkout@v4
         with:
           repository: Beingpax/VoiceInk
-          ref: v2.27
+          ref: v2.31
           persist-credentials: false
 
       - name: Select newest Xcode
@@ -35,12 +35,12 @@ jobs:
       - name: Package VoiceInk.app
         run: |
           cd "$HOME/Downloads"
-          ditto -c -k --sequesterRsrc --keepParent VoiceInk.app VoiceInk-v2.27-local.zip
-          ls -lh VoiceInk-v2.27-local.zip
+          ditto -c -k --sequesterRsrc --keepParent VoiceInk.app VoiceInk-v2.31-local.zip
+          ls -lh VoiceInk-v2.31-local.zip
 
       - name: Publish to Releases
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create local-v2.27 "$HOME/Downloads/VoiceInk-v2.27-local.zip" --title "VoiceInk v2.27 - free local build (ad-hoc signed)" --notes "Built from upstream Beingpax/VoiceInk tag v2.27 with make local (ad-hoc signing). Local build limitations: no iCloud dictionary sync, no automatic updates." || gh release upload local-v2.27 "$HOME/Downloads/VoiceInk-v2.27-local.zip" --clobber
+          gh release create local-v2.31 "$HOME/Downloads/VoiceInk-v2.31-local.zip" --title "VoiceInk v2.31 - free local build (ad-hoc signed)" --notes "Built from upstream Beingpax/VoiceInk tag v2.31 with make local (ad-hoc signing). Local build: licensed state built in, updater disabled, no iCloud dictionary sync." || gh release upload local-v2.31 "$HOME/Downloads/VoiceInk-v2.31-local.zip" --clobber
